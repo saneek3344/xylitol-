@@ -23,7 +23,7 @@ jobs:
       - name: Extract project
         run: |
           rm -rf source
-          unzip -q xylitol-v2-liquid-glass.zip -d source
+                    unzip -q xylitol-v2.1-frost-glass.zip -d source
 
       - name: Download Pixelify Sans font (Cyrillic + Latin)
         run: |
