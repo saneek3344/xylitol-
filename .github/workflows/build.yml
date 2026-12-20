@@ -22,7 +22,13 @@ jobs:
 
       - name: Extract project
         run: |
-          unzip -q xylitol-black-x-logo-cloud-build.zip -d source
+          rm -rf source
+          unzip -q xylitol-v2-liquid-glass.zip -d source
+
+      - name: Download Pixelify Sans font (Cyrillic + Latin)
+        run: |
+          mkdir -p source/lumen/app/src/main/res/font
+          curl -fL "https://raw.githubusercontent.com/google/fonts/main/ofl/pixelifysans/PixelifySans%5Bwght%5D.ttf" -o source/lumen/app/src/main/res/font/pixelify_sans.ttf
 
       - name: Build APK
         run: gradle -p source/lumen --no-daemon assembleDebug
@@ -30,5 +36,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: xylitol-apk
+          name: xylitol-v2-apk
           path: source/lumen/app/build/outputs/apk/debug/app-debug.apk
